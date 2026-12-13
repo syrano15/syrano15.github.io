@@ -222,7 +222,7 @@ footer{margin-top:34px;text-align:center;color:var(--dim);font-size:13px;font-we
   <div class="top-in">
     <div class="logo" aria-hidden="true"><svg viewBox="0 0 100 100"><rect x="14" y="18" width="16" height="64" rx="4" fill="#fff"/><rect x="36" y="18" width="16" height="64" rx="4" fill="#7dd3fc"/><rect x="58" y="18" width="16" height="64" rx="4" fill="#fbbf24" transform="rotate(10 66 50)"/></svg></div>
     <h1>소장고 보드</h1>
-    <span class="ver">V08</span>
+    <span class="ver">V09</span>
     <div class="sp"></div>
     <button class="btn" id="btnData" type="button">데이터</button>
     <button class="btn primary" id="btnAdd" type="button">+ 추가</button>
@@ -360,7 +360,7 @@ footer{margin-top:34px;text-align:center;color:var(--dim);font-size:13px;font-we
     </div>
   </section>
 
-  <footer>소장고 보드 V08<br />데이터는 이 브라우저에 저장됩니다</footer>
+  <footer>소장고 보드 V09<br />데이터는 이 브라우저에 저장됩니다</footer>
 </main>
 
 <div class="modal-back" id="modalBack" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
@@ -1116,7 +1116,7 @@ $("btnCsvImport").addEventListener("click", function () {
 });
 /* ---- 백업 ---- */
 $("btnJsonExport").addEventListener("click", function () {
-  download("소장고보드-백업.json", JSON.stringify({ app: "sojanggo-board", version: "V08", items: state.items, locations: state.locations }, null, 2), "application/json");
+  download("소장고보드-백업.json", JSON.stringify({ app: "sojanggo-board", version: "V09", items: state.items, locations: state.locations }, null, 2), "application/json");
   $("backupResult").textContent = state.items.length + "개를 백업 파일로 내보냈습니다.";
 });
 $("jsonFile").addEventListener("change", function () {
@@ -1221,6 +1221,14 @@ document.addEventListener("keydown", function (e) {
 });
 load();
 renderAll();
+</script>
+<script>
+/* PWA 설치용 서비스 워커 등록 (sw.js는 index.html과 같은 폴더에 둡니다) */
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js").catch(function () {});
+  });
+}
 </script>
 </body>
 </html>
