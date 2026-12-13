@@ -1,8 +1,8 @@
-const CACHE = 'sojanggo-v10';
+const CACHE = 'sojanggo-v11';
 self.addEventListener('install', (e) => {
   e.waitUntil(
     caches.open(CACHE)
-      .then((c) => Promise.allSettled(['./manifest.json', './icon-192.png', './icon-512.png'].map((u) => c.add(u))))
+      .then((c) => Promise.allSettled(['./','./manifest.json', './icon-192.png', './icon-512.png'].map((u) => c.add(u))))
       .then(() => self.skipWaiting())
   );
 });
