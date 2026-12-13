@@ -1,8 +1,8 @@
 {
   "name": "소장고 보드",
   "short_name": "소장고",
-  "start_url": ".",
-  "scope": ".",
+  "start_url": "/sojanggo/",
+  "scope": "/sojanggo/",
   "display": "standalone",
   "background_color": "#181c26",
   "theme_color": "#181c26",
@@ -19,5 +19,7 @@
       "type": "image/png",
       "purpose": "any maskable"
     }
-  ]
+  ],
+  "id": "/sojanggo/",
+  "prefer_related_applications": false
 }
