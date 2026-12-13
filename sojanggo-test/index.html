@@ -1,1 +1,8 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#2456c8"><link rel="manifest" href="manifest.json"><title>소장고 테스트</title></head><body><h1>소장고 설치 테스트</h1><script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js");});}</script></body></html>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#2456c8"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><title>소장고 테스트</title></head>
+<body><h1>소장고 설치 테스트</h1><p id="s">확인 중…</p><button id="b" disabled>앱 설치</button>
+<script>
+let deferred=null;const s=document.getElementById('s'),b=document.getElementById('b');
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;b.disabled=false;s.textContent='설치 가능: 버튼을 누르세요';});
+b.onclick=async()=>{if(deferred){deferred.prompt();const r=await deferred.userChoice;s.textContent='선택: '+r.outcome;}};
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').then(async r=>{await navigator.serviceWorker.ready;s.textContent='서비스 워커 준비 완료. 설치 신호 대기 중 (30초 이상 머물러 주세요)';}).catch(e=>{s.textContent='서비스 워커 오류: '+e;});}
+</script></body></html>
